@@ -1,0 +1,163 @@
+/* Certificate component styles */
+@import '../common.scss';
+
+.certificate-list, .certificate-form {
+  .table {
+    border-collapse: collapse;
+    width: 100%;
+    background: #fff;
+
+    thead {
+      background: lighten($color-dark, 90%);
+    }
+
+    th {
+      font-weight: 600;
+      color: $color-dark;
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid lighten($color-dark, 85%);
+    }
+
+    td {
+      padding: 0.75rem;
+      border-bottom: 1px solid lighten($color-dark, 90%);
+    }
+
+    tbody tr {
+      transition: all 0.2s;
+
+      &:hover {
+        background: lighten($color-dark, 95%);
+      }
+    }
+  }
+}
+
+.certificate-form {
+  .form-group {
+    margin-bottom: 1.5rem;
+
+    label {
+      font-weight: 600;
+      margin-bottom: 0.5rem;
+      color: $color-dark;
+      display: block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.75rem;
+      border: 1px solid lighten($color-dark, 80%);
+      border-radius: 6px;
+      font-family: $font-family;
+      font-size: 14px;
+
+      &:focus {
+        outline: none;
+        border-color: $color-primary;
+        box-shadow: 0 0 0 3px rgba($color-primary, 0.1);
+      }
+    }
+  }
+
+  .form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 2rem;
+
+    button, a {
+      padding: 0.75rem 1.5rem;
+      border-radius: 6px;
+      border: none;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+  }
+}
+
+.certificate-status {
+  display: inline-block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+
+  &.pass, &.approved {
+    background: rgba($color-success, 0.1);
+    color: $color-success;
+  }
+
+  &.fail, &.rejected {
+    background: rgba($color-danger, 0.1);
+    color: $color-danger;
+  }
+
+  &.pending {
+    background: rgba($color-warning, 0.1);
+    color: darken($color-warning, 20%);
+  }
+}
+
+.certificate-card {
+  background: #fff;
+  border: 1px solid lighten($color-dark, 85%);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: all 0.2s;
+
+  &:hover {
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  }
+
+  .certificate-number {
+    font-size: 12px;
+    color: lighten($color-dark, 40%);
+    margin-bottom: 0.5rem;
+  }
+
+  .certificate-student {
+    font-size: 16px;
+    font-weight: 600;
+    color: $color-dark;
+    margin-bottom: 0.5rem;
+  }
+
+  .certificate-course {
+    font-size: 14px;
+    color: lighten($color-dark, 30%);
+    margin-bottom: 1rem;
+  }
+
+  .certificate-date {
+    font-size: 13px;
+    color: lighten($color-dark, 40%);
+    margin-bottom: 1rem;
+  }
+
+  .certificate-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid lighten($color-dark, 90%);
+
+    .status {
+      @extend .certificate-status;
+    }
+
+    .actions {
+      a, button {
+        margin-left: 0.75rem;
+        padding: 0.5rem 1rem;
+        border-radius: 4px;
+        border: none;
+        cursor: pointer;
+        font-size: 13px;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+    }
+  }
+}

@@ -1,0 +1,163 @@
+
+// Common SCSS: variables, mixins, utilities, and component helpers
+
+// -----------------------------
+// Variables
+// -----------------------------
+$font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+$font-size-base: 16px;
+$line-height-base: 1.5;
+
+$color-primary: #0d6efd;
+$color-secondary: #6c757d;
+$color-success: #198754;
+$color-danger: #dc3545;
+$color-warning: #ffc107;
+$color-info: #0dcaf0;
+$color-light: #f8f9fa;
+$color-dark: #212529;
+
+$container-max-widths: (
+	sm: 540px,
+	md: 720px,
+	lg: 960px,
+	xl: 1140px,
+	xxl: 1320px
+);
+
+$sidebar-width: 250px;
+
+// -----------------------------
+// Mixins
+// -----------------------------
+@mixin respond($breakpoint) {
+	@if map-has-key($container-max-widths, $breakpoint) {
+		@media (min-width: map-get($container-max-widths, $breakpoint)) {
+			@content;
+		}
+	}
+}
+
+@mixin visually-hidden() {
+	position: absolute !important;
+	width: 1px !important;
+	height: 1px !important;
+	padding: 0 !important;
+	margin: -1px !important;
+	overflow: hidden !important;
+	clip: rect(0, 0, 0, 0) !important;
+	white-space: nowrap !important;
+	border: 0 !important;
+}
+
+// -----------------------------
+// Global
+// -----------------------------
+* {
+	box-sizing: border-box;
+}
+
+html, body, #root {
+	height: 100%;
+}
+
+body {
+	font-family: $font-family;
+	font-size: $font-size-base;
+	line-height: $line-height-base;
+	color: $color-dark;
+	background: $color-light;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+a {
+	color: $color-primary;
+	text-decoration: none;
+	&:hover { text-decoration: underline; }
+}
+
+img { max-width: 100%; height: auto; }
+
+// -----------------------------
+// Layout helpers
+// -----------------------------
+.container-fluid {
+	width: 100%;
+	padding-right: 1rem;
+	padding-left: 1rem;
+	margin-right: auto;
+	margin-left: auto;
+}
+
+.card { border-radius: 8px; }
+
+.text-muted { color: lighten($color-dark, 30%); }
+
+.flex-center { display: flex; align-items: center; justify-content: center; }
+
+.visually-hidden { @include visually-hidden(); }
+
+// -----------------------------
+// Navbar & Header
+// -----------------------------
+.navbar {
+	.navbar-brand { font-weight: 600; }
+}
+
+.header-hero {
+	background: linear-gradient(90deg, rgba($color-primary, 0.06), rgba($color-info, 0.03));
+	padding: 1.5rem 0;
+}
+
+// -----------------------------
+// Sidebar
+// -----------------------------
+.sidebar {
+	background: darken($color-dark, 2%);
+	color: $color-light;
+	a.nav-link { color: $color-light; }
+	a.nav-link.active { background: $color-primary; color: #fff; }
+	.badge { font-size: 0.7rem; }
+	&.collapsed { width: 60px !important; }
+}
+
+// -----------------------------
+// Buttons (light wrappers around bootstrap)
+// -----------------------------
+.btn {
+	border-radius: 6px;
+	font-weight: 600;
+	&.btn-primary { background: $color-primary; border-color: $color-primary; }
+	&.btn-secondary { background: $color-secondary; border-color: $color-secondary; }
+	&.btn-danger { background: $color-danger; border-color: $color-danger; }
+}
+
+// -----------------------------
+// Forms
+// -----------------------------
+.form-label { font-weight: 600; }
+.form-control { border-radius: 6px; }
+
+// -----------------------------
+// Breadcrumb
+// -----------------------------
+.breadcrumb { background: transparent; padding: 0; margin-bottom: 0.5rem; }
+
+// -----------------------------
+// Cards & Tables
+// -----------------------------
+.table thead th { background: lighten($color-light, 5%); }
+
+// -----------------------------
+// Utilities
+// -----------------------------
+.truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mt-1 { margin-top: 0.25rem !important; }
+.mt-2 { margin-top: 0.5rem !important; }
+.mt-3 { margin-top: 1rem !important; }
+.mb-1 { margin-bottom: 0.25rem !important; }
+.mb-2 { margin-bottom: 0.5rem !important; }
+.mb-3 { margin-bottom: 1rem !important; }
+
+// End of common.scss

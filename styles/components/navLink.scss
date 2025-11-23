@@ -1,0 +1,56 @@
+/* Navigation link component styles */
+@import '../common.scss';
+
+.nav-link {
+  color: $color-dark;
+  text-decoration: none;
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  transition: all 0.2s;
+  font-weight: 500;
+  display: inline-block;
+
+  &:hover {
+    color: $color-primary;
+    background: rgba($color-primary, 0.05);
+  }
+
+  &.active {
+    color: $color-primary;
+    background: rgba($color-primary, 0.1);
+    font-weight: 600;
+  }
+
+  &.disabled {
+    color: lighten($color-dark, 40%);
+    cursor: not-allowed;
+    pointer-events: none;
+  }
+}
+
+.breadcrumb {
+  background: transparent;
+  padding: 0;
+  margin-bottom: 1rem;
+  display: flex;
+  gap: 0.5rem;
+  font-size: 14px;
+
+  .breadcrumb-item {
+    color: lighten($color-dark, 40%);
+
+    &.active {
+      color: $color-dark;
+      font-weight: 600;
+    }
+
+    a {
+      color: $color-primary;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+}
